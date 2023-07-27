@@ -1,6 +1,7 @@
 ## PR Review tips
-## Enum - We can use an enum for choices for certain things, like yes or no, screen types, etc.
- - use enum if choosing between 2 choices. for example fixedHeight vs autoHeight in place of having in conditional function.
+## Enum 
+- We can use an enum for choices for certain things, like yes or no, screen types, etc.
+- use enum if choosing between 2 choices. for example fixedHeight vs autoHeight in place of having in conditional function.
 ```JSX
 enum DomLayout {
   AutoHeight = 'autoHeight',
@@ -9,6 +10,7 @@ enum DomLayout {
 const [layout, setLayout] = useState(DomLayout.Normal);
 ```  
 ## Don't repeat same thing if you are passing same variable 
+- Example
 ```JSX
 <ToggleButtonGroup value={data.length} sx={{ width: 300 }}>
             {[0, 2, 5].map((num) => (
@@ -32,4 +34,5 @@ Above code is similar to code below.
             ))}
           </ToggleButtonGroup>
 ```
-## Why Index should not be used as key -> Its not recommended to use Index as key because **if the order of items may change**. This can negatively impact performance and may cause issues with component state.
+## Why Index should not be used as key 
+- Its not recommended to use Index as key because **if the order of items may change**. This can negatively impact performance and may cause issues with component state.
