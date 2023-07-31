@@ -1,0 +1,2 @@
+## Spike Ticket 
+- Spike is the name for a timeboxed [user story](https://www.agile-academy.com/en/agile-dictionary/user-story/) or [Task](https://www.agile-academy.com/en/agile-dictionary/task/) that is created in order to research a question or resolve a problem. Spikes focus on gathering information and finding answers to a questions, rather than producing a shippable product.
