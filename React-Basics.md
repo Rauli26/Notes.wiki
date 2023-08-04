@@ -91,3 +91,32 @@ const [count, setCount] = useState(0)
 1 We can defined count state inside the button -> in this case clicking on 1 button will increase count of that button only.
 2. We can define count state inside the app -> In this case clicking on 1 button will increase the count for both the button as we are setting state at App level, this is called lifting state up.
 ***By moving state up, you’ve shared it between components.***
+
+## converter
+<></> -> If you have 2 JXS element in one return statement use convert to make it work. 
+
+## JavaScript in JSX with Curly Braces
+
+- Where to use curly braces 
+You can only use curly braces in two ways inside JSX:
+
+As text directly inside a JSX tag: <h1>{name}'s To Do List</h1> works, but <{tag}>Gregorio Y. Zara's To Do List</{tag}> will not.
+As attributes immediately following the = sign: src={avatar} will read the avatar variable, but src="{avatar}" will pass the string "{avatar}".
+
+- Using “double curlies”: CSS and other objects in JSX
+to pass a JS object in JSX, you must wrap the object in another pair of curly braces: person={{ name: "Hedy Lamarr", inventions: 5 }}.
+when you need an inline style, you pass an object to the style attribute:
+
+```JSX
+<ul style={{
+      backgroundColor: 'black',
+      color: 'pink'
+    }}>
+
+## JSX with curly braces Summary  
+- JSX attributes inside quotes are passed as strings.
+- Curly braces let you bring JavaScript logic and variables into your markup.
+- They work inside the JSX tag content or immediately after = in attributes.
+- {{ and }} is not special syntax: it’s a JavaScript object tucked inside JSX curly braces.
+
+```
