@@ -1,4 +1,4 @@
->> React components are JavaScript functions that return markup:
+- React components are JavaScript functions that return markup:
 
 ```JSX
 function MyButton() {
