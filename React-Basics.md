@@ -72,3 +72,15 @@ return (
 )
 }
 ```
+
+## useState
+
+const [count, setCount] = useState(0)
+- If you render the same component multiple times, each will get its own state. 
+- For ex. if you are calling handleClick function on button click and you are calling Button Component twice both will have their own state. 
+- each button “remembers” its own count state and doesn’t affect other buttons.
+
+## Using Hooks 
+
+- Hooks are more restrictive than other functions. You can only call Hooks at the top of your components (or other Hooks). 
+- If you want to use useState in a condition or a loop, extract a new component and put it there.
