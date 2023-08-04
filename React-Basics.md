@@ -57,3 +57,18 @@ use the conditional ? operator. Unlike if, it works inside JSX:
   {isLoggedIn && <AdminPanel />}
 </div>
 ```
+
+## Rendering lists 
+- rely on JavaScript features like [for loop](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for) and the [array map() function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map)
+
+```JSX
+export default function Demo() {
+const listItems = Products.map(prod => 
+<li key={prod.key}
+style={{color: prod.isFruit? 'red' : 'yellow'}}>{prod.title}</li>
+);
+return ( 
+<ul>{listItem}</ul>
+)
+}
+```
