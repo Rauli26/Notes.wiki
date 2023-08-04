@@ -7,7 +7,7 @@ function MyButton() {
   );
 }
 ```
->> React component names must always start with a capital letter, while HTML tags must be lowercase.
+-- React component names must always start with a capital letter, while HTML tags must be lowercase.
 
 >> The export default keywords specify the main component in the file.
 
