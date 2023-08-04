@@ -84,3 +84,10 @@ const [count, setCount] = useState(0)
 
 - Hooks are more restrictive than other functions. You can only call Hooks at the top of your components (or other Hooks). 
 - If you want to use useState in a condition or a loop, extract a new component and put it there.
+
+## Lifting state up
+
+- Suppose we have 2 button inside the App function. We want to increment the count on Button click. Have 2 ways to do that.
+1 We can defined count state inside the button -> in this case clicking on 1 button will increase count of that button only.
+2. We can define count state inside the app -> In this case clicking on 1 button will increase the count for both the button as we are setting state at App level, this is called lifting state up.
+***By moving state up, you’ve shared it between components.***
