@@ -142,6 +142,7 @@ return <h2> tea cup for #{guest}</h2>;
 }
 ```
 - By strictly only writing your components as pure functions, you can avoid an entire class of baffling bugs and unpredictable behavior as your codebase grows
+
 ### Purity: Components as formulas 
 - a pure function -> It minds its own business. Same input same output
 ```JSX
@@ -151,4 +152,5 @@ function double(number) {
 }
 ```
 ### React assumes that every component you write is a pure function. 
--This means that React components you write must always return the same JSX given the same inputs:
+
+- This means that React components you write must always return the same JSX given the same inputs:
