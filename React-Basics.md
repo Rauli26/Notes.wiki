@@ -123,3 +123,21 @@ when you need an inline style, you pass an object to the style attribute:
 - {{ and }} is not special syntax: it’s a JavaScript object tucked inside JSX curly braces.
 
 ```
+
+## Keeping components pure
+Some JavaScript functions are pure. A pure function:
+
+- Minds its own business. It does not change any objects or variables that existed before it was called.
+- Same inputs, same output. Given the same inputs, a pure function should always return the same result.
+```JSX
+function Cup() {
+  // Bad: changing a preexisting variable!       Impure component
+  guest = guest + 1;
+  return <h2>Tea cup for guest #{guest}</h2>;
+```
+- you can make above function a pure by passing a prop instead of modifying a preexisting variable.
+```JSX
+function Cup({guest}) {
+return <h2> tea cup for #{guest}</h2>;
+}
+```
