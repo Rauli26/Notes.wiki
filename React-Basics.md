@@ -95,6 +95,9 @@ const [count, setCount] = useState(0)
 ## converter
 <></> -> If you have 2 JXS element in one return statement use convert to make it work. 
 
+## JSX
+- JSX lets you write HTML-like markup inside a JavaScript file, keeping rendering logic and content in the same place. 
+
 ## JavaScript in JSX with Curly Braces
 
 - Where to use curly braces 
