@@ -154,3 +154,56 @@ function double(number) {
 ### React assumes that every component you write is a pure function. 
 
 - This means that React components you write must always return the same JSX given the same inputs:
+
+## Side Effects: (un)intended consequences 
+
+- React’s rendering process must always be pure. Components should only return their JSX, and not change any objects or variables that existed before rendering—that would make them impure!
+- Component which break the rule
+```JSX
+let guest = 0;
+
+function Cup() {
+  // Bad: changing a preexisting variable!
+  guest = guest + 1;
+  return <h2>Tea cup for guest #{guest}</h2>;
+}
+
+export default function TeaSet() {
+  return (
+    <>
+      <Cup />
+      <Cup />
+      <Cup />
+    </>
+  );
+}
+```
+- This component is reading and writing a guest variable declared outside of it. This means that calling this component multiple times will produce different JSX! 
+- And what’s more, if other components read guest, they will produce different JSX, too, depending on when they were rendered! That’s not predictable.
+*** You can fix this component by passing guest as a prop instead ***
+
+## Local mutation:
+- If component changed a preexisting variable while rendering. This is often called a “mutation”
+- Pure functions don’t mutate variables outside of the function’s scope or objects that were created before the call—that makes them impure!
+- *** it’s completely fine to change variables and objects that you’ve just created while rendering.***
+
+```JSX
+function Cup({ guest }) {
+  return <h2>Tea cup for guest #{guest}</h2>;
+}
+
+export default function TeaGathering() {
+  let cups = [];
+  for (let i = 1; i <= 12; i++) {
+    cups.push(<Cup key={i} guest={i} />);
+  }
+  return cups;
+}
+```
+- No code outside of TeaGathering will ever know that this happened. This is called “local mutation”—it’s like your component’s little secret.
+
+## Where you can cause side effects
+- These changes—updating the screen, starting an animation, changing the data—are called side effects. They’re things that happen “on the side”, not during rendering.
+- In React, side effects usually belong inside event handlers.
+- Even though event handlers are defined inside your component, they don’t run during rendering! So event handlers don’t need to be pure.
+- If you’ve exhausted all other options and can’t find the right event handler for your side effect, you can still attach it to your returned JSX with a [useEffect] call in your component. This tells React to execute it later, after rendering, when side effects are allowed. However, this approach should be your last resort.
