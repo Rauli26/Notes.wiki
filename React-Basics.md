@@ -37,7 +37,7 @@ return (
 );
 ```
 
-- Conditional rendering 
+## Conditional rendering 
 use the conditional ? operator. Unlike if, it works inside JSX:
 
 ```JSX
