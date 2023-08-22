@@ -36,3 +36,6 @@ Above code is similar to code below.
 ```
 ## Why Index should not be used as key 
 - Its not recommended to use Index as key because **if the order of items may change**. This can negatively impact performance and may cause issues with component state.
+
+## Capitalized the first latter of string
+const capitalizedStr = (str) => `${str.charAt(0).toUpperCase()}${str.slice(1)}`;
