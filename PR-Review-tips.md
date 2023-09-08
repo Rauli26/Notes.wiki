@@ -39,3 +39,6 @@ Above code is similar to code below.
 
 ## Capitalized the first latter of string
 const capitalizedStr = (str) => `${str.charAt(0).toUpperCase()}${str.slice(1)}`;
+
+## ? mark
+Always add question mark, So that you don't need to wrap Provider when unit testing.
